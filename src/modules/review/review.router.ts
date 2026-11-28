@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { ReviewController } from "./review.controller";
 import { JwtMiddleware } from "../../middlewares/jwt.middleware";
+import { JWT_SECRET } from "../../config/env";
 import { validateCreateReview, validateUpdateReview } from "../../validators/review.validator";
 
 export class ReviewRouter {
@@ -22,7 +23,7 @@ export class ReviewRouter {
     this.router.get("/review-stats", this.reviewController.getReviewStats);
 
     // Protected routes - customer only
-    this.router.use(this.jwtMiddleware.verifyToken(process.env.JWT_SECRET || "secret"));
+    this.router.use(this.jwtMiddleware.verifyToken(JWT_SECRET));
     
     this.router.post("/events/:eventId/reviews", validateCreateReview, this.reviewController.createReview);
     this.router.put("/reviews/:id", validateUpdateReview, this.reviewController.updateReview);

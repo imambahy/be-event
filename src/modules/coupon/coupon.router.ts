@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { CouponController } from "./coupon.controller";
 import { JwtMiddleware } from "../../middlewares/jwt.middleware";
+import { JWT_SECRET } from "../../config/env";
 import { validateCreateCoupon, validateUpdateCoupon } from "../../validators/coupon.validator";
 
 export class CouponRouter {
@@ -20,7 +21,7 @@ export class CouponRouter {
     this.router.get("/coupons", this.couponController.getCoupons);
 
     // Protected routes - Need authentication
-    this.router.use(this.jwtMiddleware.verifyToken(process.env.JWT_SECRET || "secret"));
+    this.router.use(this.jwtMiddleware.verifyToken(JWT_SECRET));
     
     // Organizer routes - System coupon management
     this.router.post("/coupons", validateCreateCoupon, this.couponController.createCoupon);

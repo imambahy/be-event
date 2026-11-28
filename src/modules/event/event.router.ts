@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { EventController } from "./event.controller";
 import { JwtMiddleware } from "../../middlewares/jwt.middleware";
+import { JWT_SECRET } from "../../config/env";
 import { validateCreateEvent, validateUpdateEvent, validateGetEvents } from "../../validators/event.validator";
 
 export class EventRouter {
@@ -22,7 +23,7 @@ export class EventRouter {
     this.router.get("/events/:id", this.eventController.getEventById);
 
     // Protected routes - Hanya organizer yang bisa akses
-    this.router.use(this.jwtMiddleware.verifyToken(process.env.JWT_SECRET || "secret"));
+    this.router.use(this.jwtMiddleware.verifyToken(JWT_SECRET));
     
     this.router.post("/events", validateCreateEvent, this.eventController.createEvent);
     this.router.put("/events/:id", validateUpdateEvent, this.eventController.updateEvent);

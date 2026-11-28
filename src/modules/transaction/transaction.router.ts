@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { TransactionController } from "./transaction.controller";
 import { JwtMiddleware } from "../../middlewares/jwt.middleware";
+import { JWT_SECRET } from "../../config/env";
 import { validateCreateTransaction, validateUpdateTransactionStatus } from "../../validators/transaction.validator";
 import { UploadMiddleware } from "../../middlewares/upload.middleware";
 
@@ -20,7 +21,7 @@ export class TransactionRouter {
 
  private initializedRoutes = () => {
     // All transaction routes require authentication
-    this.router.use(this.jwtMiddleware.verifyToken(process.env.JWT_SECRET || "secret"));
+    this.router.use(this.jwtMiddleware.verifyToken(JWT_SECRET));
     
     // Customer routes
     this.router.post("/events/:eventId/transactions", validateCreateTransaction, this.transactionController.createTransaction);
