@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { VoucherController } from "./voucher.controller";
 import { JwtMiddleware } from "../../middlewares/jwt.middleware";
+import { JWT_SECRET } from "../../config/env";
 import { validateCreateVoucher, validateUpdateVoucher } from "../../validators/voucher.validator";
 
 export class VoucherRouter {
@@ -17,7 +18,7 @@ export class VoucherRouter {
 
   private initializedRoutes = () => {
     // Semua route voucher butuh autentikasi dan role organizer
-    this.router.use(this.jwtMiddleware.verifyToken(process.env.JWT_SECRET || "secret"));
+    this.router.use(this.jwtMiddleware.verifyToken(JWT_SECRET));
     
     this.router.post("/vouchers", validateCreateVoucher, this.voucherController.createVoucher);
     this.router.get("/vouchers", this.voucherController.getVouchers);
